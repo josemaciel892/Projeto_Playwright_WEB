@@ -27,9 +27,6 @@ A aplicação demonstra uma estrutura organizada com os seguintes conceitos:
 - Node.js 22;
 - JavaScript;
 - Playwright Test;
-- Chromium;
-- Firefox;
-- WebKit;
 - GitHub Actions.
 
 ## Estrutura do projeto
