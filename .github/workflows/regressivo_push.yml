@@ -1,6 +1,6 @@
 name: Rodando Testes de Regressão
 
-on: 
+on:
   push:
   workflow_dispatch:
 
@@ -23,7 +23,9 @@ jobs:
 
       - name: Instalando navegadores do Playwright
         run: npx playwright install --with-deps
-      
+
+      - name: Rodar Testes de Regressão
+        run: npx playwright test --reporter=html
         env:
           USUARIO_EMAIL: ${{ secrets.USUARIO_EMAIL }}
           USUARIO_SENHA: ${{ secrets.USUARIO_SENHA }}
@@ -34,9 +36,6 @@ jobs:
           CHECKOUT_ZIP_CODE: ${{ secrets.CHECKOUT_ZIP_CODE }}
           CHECKOUT_ADDRESS: ${{ secrets.CHECKOUT_ADDRESS }}
           CHECKOUT_ADDITIONAL_NOTES: ${{ secrets.CHECKOUT_ADDITIONAL_NOTES }}
-
-      - name: Rodar Testes de Regressão
-        run: npx playwright test --reporter=html
 
       - name: Upload screenshots e evidências
         uses: actions/upload-artifact@v4
