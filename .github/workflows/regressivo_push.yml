@@ -29,13 +29,6 @@ jobs:
         env:
           USUARIO_EMAIL: ${{ secrets.USUARIO_EMAIL }}
           USUARIO_SENHA: ${{ secrets.USUARIO_SENHA }}
-          CHECKOUT_FIRST_NAME: ${{ secrets.CHECKOUT_FIRST_NAME }}
-          CHECKOUT_LAST_NAME: ${{ secrets.CHECKOUT_LAST_NAME }}
-          CHECKOUT_COMPANY_NAME: ${{ secrets.CHECKOUT_COMPANY_NAME }}
-          CHECKOUT_EMAIL: ${{ secrets.CHECKOUT_EMAIL }}
-          CHECKOUT_ZIP_CODE: ${{ secrets.CHECKOUT_ZIP_CODE }}
-          CHECKOUT_ADDRESS: ${{ secrets.CHECKOUT_ADDRESS }}
-          CHECKOUT_ADDITIONAL_NOTES: ${{ secrets.CHECKOUT_ADDITIONAL_NOTES }}
 
       - name: Upload screenshots e evidências
         uses: actions/upload-artifact@v4
