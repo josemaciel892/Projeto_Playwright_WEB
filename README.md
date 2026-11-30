@@ -1,13 +1,36 @@
 # Projeto Playwright WEB
 
+![Playwright](https://img.shields.io/badge/Playwright-Testes%20E2E-45ba4b?logo=playwright&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-100%25-F7DF1E?logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)
+
 Projeto de automação de testes web com Playwright e JavaScript. A suíte cobre os fluxos de login, seleção de produtos e checkout em uma aplicação web de demonstração.
 
-## Tecnologias
+## 📋 Sobre o projeto
 
-- [Node.js](https://nodejs.org/)
-- [Playwright](https://playwright.dev/)
-- JavaScript
-- dotenv
+A aplicação demonstra uma estrutura organizada com os seguintes conceitos:
+
+- Testes E2E com Playwright;
+- Padrão Page Object Model;
+- Locators centralizados;
+- Dados reutilizáveis em fixtures;
+- Fixture customizada para disponibilizar as páginas nos testes;
+- Execução em Chromium, Firefox e WebKit;
+- Geração de relatório HTML;
+- Capturas de tela em falhas;
+- Gravação de vídeo dos testes;
+- Trace na primeira tentativa após falha;
+- Execução automática no GitHub Actions em `push` e manualmente pelo workflow dispatch.
+
+## 🛠️ Tecnologias
+
+- Node.js 22;
+- JavaScript;
+- Playwright Test;
+- Chromium;
+- Firefox;
+- WebKit;
+- GitHub Actions.
 
 ## Estrutura do projeto
 
@@ -142,19 +165,34 @@ Visualize o relatório HTML após a execução:
 npx playwright show-report
 ```
 
-## Configuração dos navegadores
+## ⚙️ Configuração
 
-Os testes são configurados para os seguintes projetos:
+A configuração principal está em `playwright.config.js`:
 
-- Chromium — Desktop Chrome
-- Firefox — Desktop Firefox
-- WebKit — Desktop Safari
+- Diretório dos testes: `tests`;
+- Execução paralela habilitada;
+- Navegadores configurados: Chromium, Firefox e WebKit;
+- Relatório no formato HTML;
+- Vídeos gravados para todos os testes;
+- Screenshots capturados somente em falhas;
+- Trace coletado na primeira tentativa após falha;
+- Até 2 retries em ambientes de CI;
+- Apenas 1 worker em ambientes de CI;
+- Bloqueio de `test.only` em ambientes de CI.
 
-Em ambiente de CI, o projeto executa os testes de forma não paralela, com até uma tentativa adicional por falha e um máximo de 2 novas tentativas.
+## 📌 Observação
 
-## Contribuição
+Como os testes utilizam um site externo, os resultados podem variar caso o ambiente alvo seja alterado ou fique indisponível.
 
-1. Crie uma branch a partir da branch `main`.
-2. Faça suas alterações e adicione ou ajuste os testes.
-3. Execute a suíte completa antes de abrir um Pull Request.
-4. Abra o Pull Request descrevendo o cenário ou alteração realizada.
+## 🤝 Contribuição
+
+1. Crie uma branch a partir da branch `main`;
+2. Desenvolva ou atualize os cenários;
+3. Execute os testes antes de enviar as alterações;
+4. Abra um Pull Request com uma descrição clara do que foi alterado.
+
+## 👤 Autor
+
+Projeto desenvolvido por [josemaciel892](https://github.com/josemaciel892).
+
+
