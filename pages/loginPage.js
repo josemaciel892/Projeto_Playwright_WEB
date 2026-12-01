@@ -22,8 +22,26 @@ export class LoginPage extends BasePage {
     await this.locators.okButton.click()
   }
 
+    async senhaInvalida() {
+    await expect(this.locators.senhaInvalidaMessage).toBeVisible()
+  }
+
+  async emailInvalido() {
+    await expect(this.locators.emailInvalidoMessage).toBeVisible()
+  }
+
   async realizarLogin(usuario) {
     await this.preencherCredenciais(usuario.email, usuario.senha)
     await this.confirmarLoginRealizado()
+  }
+
+    async realizarLoginSenhaInvalida(usuario) {
+    await this.preencherCredenciais(usuario.email, '123')
+    await this.senhaInvalida()
+  }
+
+    async realizarLoginEmailInvalido(usuario) {
+    await this.preencherCredenciais('teste.br', usuario.senha)
+    await this.emailInvalido()
   }
 }
