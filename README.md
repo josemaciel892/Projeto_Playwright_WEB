@@ -4,7 +4,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-100%25-F7DF1E?logo=javascript&logoColor=black)
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)
 
-Projeto de automação de testes end-to-end utilizando [Playwright](https://playwright.dev/) para validar os fluxos de login e checkout no site [Automation Practice](https://automationpratice.com.br).
+Projeto de automação de testes web com Playwright e JavaScript. A suíte cobre os fluxos de login, seleção de produtos e checkout em uma aplicação web de demonstração.
 
 ## 📋 Sobre o projeto
 
@@ -22,136 +22,82 @@ A aplicação demonstra uma estrutura organizada com os seguintes conceitos:
 - Trace na primeira tentativa após falha;
 - Execução automática no GitHub Actions em `push` e manualmente pelo workflow dispatch.
 
-## 🧪 Cenários automatizados
-
-### Login
-
-- Login com sucesso.
-
-### Checkout
-
-- Seleção de produto;
-- Adição do produto ao carrinho;
-- Validação do produto adicionado;
-- Preenchimento dos dados de cobrança;
-- Salvamento do endereço;
-- Seleção do pagamento PayPal;
-- Salvamento dos dados de checkout;
-- Finalização e validação do pedido.
-
 ## 🛠️ Tecnologias
 
 - Node.js 22;
 - JavaScript;
 - Playwright Test;
-- Chromium;
-- Firefox;
-- WebKit;
 - GitHub Actions.
 
-## 📁 Estrutura do projeto
+## Estrutura do projeto
 
 ```text
 .
-├── .github/
-│   └── workflows/
-│       └── regressivo_push.yml
-├── e2e/
-│   └── example.spec.js
-├── fixtures/
-│   ├── checkout.js
-│   ├── pages.fixture.js
-│   └── usuarios.js
-├── locators/
-│   └── loginLocators.js
-├── pages/
-│   ├── BasePage.js
-│   ├── checkoutPage.js
-│   └── loginPage.js
+├── fixtures/               # Dados de teste e fixtures das Page Objects
+├── locators/               # Locators das páginas
+├── pages/                  # Page Objects do projeto
 ├── tests/
-│   ├── checkout/
-│   │   └── checkout.test.js
-│   └── login/
-│       └── login.test.js
-├── .gitignore
-├── package.json
-├── package-lock.json
-└── playwright.config.js
+│   ├── checkout/           # Cenários de seleção de produto e checkout
+│   └── login/              # Cenário de autenticação
+├── utils/                  # Utilitários e geradores de dados
+├── .env.example            # Modelo das variáveis de ambiente
+├── playwright.config.js    # Configuração do Playwright
+└── package.json
 ```
 
-### Organização das responsabilidades
+## Pré-requisitos
 
-- `e2e/`: contém o exemplo padrão gerado pelo Playwright;
-- `tests/login/`: cenários de autenticação;
-- `tests/checkout/`: cenários de compra e checkout;
-- `pages/`: implementa os Page Objects e ações das páginas;
-- `locators/`: centraliza os elementos utilizados nas páginas;
-- `fixtures/`: concentra dados reutilizáveis e fixtures customizadas;
-- `playwright.config.js`: configura navegadores, execução, relatórios e artefatos;
-- `.github/workflows/regressivo_push.yml`: executa a suíte no GitHub Actions.
+- Node.js 18 ou superior
+- npm
 
-## ✅ Pré-requisitos
+## Instalação
 
-Antes de começar, você precisa ter instalado:
-
-- [Node.js](https://nodejs.org/) — recomendada: versão 22;
-- npm, incluído com o Node.js;
-- Git.
-
-## 🚀 Como executar
-
-### 1. Clone o repositório
+Clone o repositório e instale as dependências:
 
 ```bash
 git clone https://github.com/josemaciel892/Projeto_Playwright_WEB.git
 cd Projeto_Playwright_WEB
+npm install
 ```
 
-### 2. Instale as dependências
+Instale os navegadores utilizados pelo Playwright:
 
 ```bash
-npm ci
+npx playwright install
 ```
 
-### 3. Instale os navegadores do Playwright
+Para instalar apenas os navegadores principais e suas dependências no Linux:
 
 ```bash
 npx playwright install --with-deps
 ```
 
-### 4. Execute os testes
+## Configuração
 
-Executar toda a suíte:
+Crie o arquivo `.env` na raiz do projeto a partir do modelo:
+
+```bash
+cp .env.example .env
+```
+
+Informe as credenciais válidas:
+
+```dotenv
+USUARIO_EMAIL=seu-email@example.com
+USUARIO_SENHA=sua-senha
+```
+
+O arquivo `.env` é carregado automaticamente pelo `playwright.config.js`.
+
+## Executando os testes
+
+Execute toda a suíte:
 
 ```bash
 npx playwright test
 ```
 
-Executar em modo interativo:
-
-```bash
-npx playwright test --ui
-```
-
-Executar os testes de login:
-
-```bash
-npx playwright test tests/login/login.test.js
-```
-
-Executar os testes de checkout:
-
-```bash
-npx playwright test tests/checkout/checkout.test.js
-```
-
-Executar em modo visualizado:
-
-```bash
-npx playwright test --headed
-```
-
-Executar em um navegador específico:
+Execute um navegador específico:
 
 ```bash
 npx playwright test --project=chromium
@@ -159,18 +105,62 @@ npx playwright test --project=firefox
 npx playwright test --project=webkit
 ```
 
-## 📊 Relatório de testes
+Execute uma suíte específica:
 
-Após a execução, abra o relatório HTML:
+```bash
+npx playwright test tests/login
+npx playwright test tests/checkout
+```
+
+Execute em modo interativo:
+
+```bash
+npx playwright test --ui
+```
+
+Execute com o Playwright Inspector:
+
+```bash
+npx playwright test --debug
+```
+
+## Cenários automatizados
+
+### Login
+
+- Login com sucesso
+
+### Checkout
+
+- Seleção e adição de produto ao carrinho
+- Preenchimento dos dados de cobrança
+- Seleção do método de pagamento
+- Finalização e validação do pedido
+
+## Arquitetura dos testes
+
+O projeto utiliza o padrão Page Object para separar a interação com a interface da definição dos cenários.
+
+- `pages/`: encapsula ações das páginas Login e Checkout.
+- `locators/`: concentra os seletores dos elementos.
+- `fixtures/`: disponibiliza dados e instancia as Page Objects em cada teste.
+- `utils/`: contém funções auxiliares para geração de dados aleatórios.
+- `tests/`: contém os cenários executados pelo Playwright.
+
+## Relatórios e evidências
+
+A configuração atual gera:
+
+- relatório HTML;
+- vídeo de todos os testes;
+- screenshots somente nos testes que falharem;
+- trace na primeira repetição de um teste com falha.
+
+Visualize o relatório HTML após a execução:
 
 ```bash
 npx playwright show-report
 ```
-
-Os resultados da execução ficam disponíveis em:
-
-- `playwright-report/`: relatório HTML;
-- `test-results/`: evidências e artefatos de testes com falhas.
 
 ## ⚙️ Configuração
 
@@ -187,24 +177,6 @@ A configuração principal está em `playwright.config.js`:
 - Apenas 1 worker em ambientes de CI;
 - Bloqueio de `test.only` em ambientes de CI.
 
-## 🤖 GitHub Actions
-
-O workflow `regressivo_push.yml` realiza os testes automaticamente em cada `push` e pode ser iniciado manualmente pela opção **Run workflow**.
-
-A execução utiliza:
-
-- Ubuntu 24.04;
-- Node.js 22;
-- `npm ci`;
-- Navegadores do Playwright instalados com suas dependências;
-- Relatório HTML;
-- Upload de screenshots e evidências em caso de falha;
-- Upload do relatório Playwright em todas as execuções.
-
-## 🔒 Dados sensíveis
-
-Os dados utilizados nos fixtures são demonstrativos. Em projetos reais, credenciais e informações pessoais não devem ser versionadas diretamente no repositório. Prefira variáveis de ambiente ou um gerenciador seguro de secrets.
-
 ## 📌 Observação
 
 Como os testes utilizam um site externo, os resultados podem variar caso o ambiente alvo seja alterado ou fique indisponível.
@@ -219,3 +191,5 @@ Como os testes utilizam um site externo, os resultados podem variar caso o ambie
 ## 👤 Autor
 
 Projeto desenvolvido por [josemaciel892](https://github.com/josemaciel892).
+
+
